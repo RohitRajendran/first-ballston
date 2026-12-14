@@ -57,7 +57,8 @@ jobs:
         run: npm run test
 
   playwright:
-    runs-on: ubuntu-latest
+    # ubuntu-latest is now 26.04, where Playwright can't install Chromium yet.
+    runs-on: ubuntu-24.04
     needs:
       - lint-and-format
       - unit-tests
